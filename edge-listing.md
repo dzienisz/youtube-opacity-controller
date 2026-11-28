@@ -38,6 +38,7 @@ FEATURES
 • Custom progress bar: your own color or gradient, and a star, heart, bolt or note handle
 • Easier-to-read subtitles: larger subtitles on a solid dark background (applies only when you turn captions on in a video)
 • Keep Controls Visible, with the progress bar and time still moving
+• Hide controls: a clean view with only the thin progress bar, also when paused (Alt+Shift+H)
 • Restore YouTube's look: one click turns every change off and keeps your choices for later
 • Keyboard shortcuts with an on-player confirmation, rebindable at edge://extensions/shortcuts
 • Larger mouse pointer over the video

@@ -15,6 +15,7 @@ A privacy-first Chrome and Firefox extension that keeps a progress bar visible w
 - Two control styles: Clear Controls and Strong Contrast
 - Adjustable dark background behind player controls
 - Optional always-visible player controls
+- Hide controls: a clean view with only the thin progress bar, also when paused (Alt+Shift+H)
 - Thin progress bar while controls hide, with optional elapsed and total time
 - Bigger progress bar with a larger, easier-to-grab handle
 - Custom progress bar: choose a color or two-color gradient, and use a round, star, heart, lightning or music-note handle
