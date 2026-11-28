@@ -1110,18 +1110,40 @@ async function main() {
     await popup.waitForFunction(expected => document.getElementById('status').textContent === expected, thinBarOnStatus);
 
     await popup.locator('#alwaysShowControls').uncheck();
+    await modern.locator('#movie_player').evaluate(player => player.classList.add('ytp-fullscreen'));
     await popup.locator('#hideControls').check();
     await page.locator('#movie_player').evaluate(player => player.classList.remove('ytp-autohide'));
     await page.waitForFunction(() => {
       const html = document.documentElement;
       const chrome = document.querySelector('#movie_player .ytp-chrome-bottom');
+      const branding = document.querySelector('#movie_player .branding-img-container');
       const bar = document.querySelector('#movie_player .ytoc-thin-progress');
       return html.hasAttribute('data-ytoc-hide-controls')
         && !html.hasAttribute('data-ytoc-always-show')
         && getComputedStyle(chrome).visibility === 'hidden'
         && getComputedStyle(chrome).pointerEvents === 'none'
+        && getComputedStyle(branding).visibility === 'hidden'
+        && getComputedStyle(branding).pointerEvents === 'none'
         && getComputedStyle(bar).display === 'block';
     });
+    await modern.waitForFunction(() => {
+      const player = document.querySelector('#movie_player');
+      const hidden = selector => {
+        const element = player.querySelector(selector);
+        const style = getComputedStyle(element);
+        return style.opacity === '0'
+          && style.visibility === 'hidden'
+          && style.pointerEvents === 'none';
+      };
+      return document.documentElement.hasAttribute('data-ytoc-hide-controls')
+        && player.classList.contains('ytp-fullscreen')
+        && hidden('.branding-img-container')
+        && hidden('.ytp-fullscreen-metadata')
+        && hidden('yt-player-overlay-video-details-renderer')
+        && hidden('.ytp-fullscreen-quick-actions')
+        && hidden('yt-player-quick-action-buttons')
+        && hidden('.ytp-fullscreen-grid-expand-button');
+    }, null, { timeout: 15000 });
     const hideOnStatus = await popup.evaluate(() => chrome.i18n.getMessage('statusHideControlsOn'));
     await popup.waitForFunction(expected => document.getElementById('status').textContent === expected, hideOnStatus);
     await popup.locator('#alwaysShowControls').check();
@@ -1132,6 +1154,7 @@ async function main() {
       && !document.documentElement.hasAttribute('data-ytoc-always-show'));
     await popup.locator('#hideControls').uncheck();
     await page.waitForFunction(() => !document.documentElement.hasAttribute('data-ytoc-hide-controls'));
+    await modern.locator('#movie_player').evaluate(player => player.classList.remove('ytp-fullscreen'));
     await page.locator('#movie_player').evaluate(player => player.classList.add('ytp-autohide'));
     const hideOffStatus = await popup.evaluate(() => chrome.i18n.getMessage('statusHideControlsOff'));
     await popup.waitForFunction(expected => document.getElementById('status').textContent === expected, hideOffStatus);
@@ -1400,25 +1423,56 @@ async function main() {
     await embed.waitForFunction(() => {
       const player = document.querySelector('#movie_player');
       const video = player?.querySelector('video');
-      const overlay = player?.querySelector('#player-control-overlay');
-      const controls = player?.querySelector('#player-controls');
+      const host = document.querySelector('ytm-watch-player-controls');
+      const overlay = document.querySelector('#player-control-overlay');
+      const controls = document.querySelector('#player-controls');
+      const cue = document.querySelector('.ytmCuedOverlayPlayButton');
       const bar = player?.querySelector('.ytoc-thin-progress');
+      const hidden = element => {
+        const style = getComputedStyle(element);
+        return style.opacity === '0'
+          && style.visibility === 'hidden'
+          && style.pointerEvents === 'none';
+      };
+      const visible = element => {
+        return getComputedStyle(element).visibility === 'visible';
+      };
       return document.documentElement.hasAttribute('data-ytoc-hide-controls')
-        && overlay?.parentElement === player
+        && host?.contains(overlay)
+        && controls?.contains(host)
+        && !player.contains(overlay)
+        && controls?.parentElement === document.body
+        && !player.contains(controls)
         && video?.readyState >= 1
         && Number.isFinite(video.duration)
-        && getComputedStyle(overlay).visibility === 'hidden'
-        && getComputedStyle(overlay).pointerEvents === 'none'
-        && getComputedStyle(controls).visibility === 'hidden'
+        && hidden(overlay)
+        && visible(host)
+        && getComputedStyle(host).pointerEvents === 'none'
+        && visible(controls)
+        && getComputedStyle(controls).pointerEvents === 'none'
+        && cue?.parentElement?.tagName.toLowerCase() === 'cued-overlay'
+        && !cue.closest('#player-control-overlay')
+        && cue.closest('ytm-watch-player-controls')
+        && visible(cue)
+        && getComputedStyle(cue).pointerEvents === 'auto'
         && getComputedStyle(bar).display === 'block';
     }, null, { timeout: 15000 });
+    await embed.locator('.ytmCuedOverlayPlayButton').click();
+    await embed.waitForFunction(() => {
+      const video = document.querySelector('#movie_player video');
+      return !video.paused && video.currentTime > 0
+        && document.querySelector('cued-overlay').hidden;
+    });
+    await embed.locator('#movie_player').click({ position: { x: 40, y: 100 } });
+    await embed.waitForFunction(() => {
+      const video = document.querySelector('#movie_player video');
+      return video.paused;
+    });
     await embed.locator('#movie_player').click({ position: { x: 40, y: 100 } });
     await embed.waitForFunction(() => {
       const video = document.querySelector('#movie_player video');
       return !video.paused && video.currentTime > 0;
     });
-    await embed.locator('#movie_player').click({ position: { x: 40, y: 100 } });
-    await embed.waitForFunction(() => document.querySelector('#movie_player video').paused);
     await updateSyncSettings(worker, { hideControls: false });
     await embed.waitForFunction(() => !document.documentElement.hasAttribute('data-ytoc-hide-controls'));
 
