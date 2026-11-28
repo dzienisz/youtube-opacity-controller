@@ -39,6 +39,7 @@ FEATURES
 • Keyboard shortcuts with an on-player confirmation, rebindable at chrome://extensions/shortcuts
 • Larger mouse pointer over the video
 • Keep Controls Visible, with the progress bar and time still moving
+• Hide controls: a clean view with only the thin progress bar, also when paused (Alt+Shift+H)
 • Instant preview and settings synchronized through Chrome
 • Master switch to return to the original YouTube appearance
 

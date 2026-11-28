@@ -37,6 +37,7 @@ FEATURES
 • Custom progress bar: your own color or gradient, and a star, heart, bolt or note handle
 • Easier-to-read subtitles: larger subtitles on a solid dark background (applies only when you turn captions on in a video)
 • Keep Controls Visible, with the progress bar and time still moving
+• Hide controls: a clean view with only the thin progress bar, also when paused (Alt+Shift+H)
 • Restore YouTube's look: one click turns every change off and keeps your choices for later
 • Keyboard shortcuts with an on-player confirmation, rebindable at chrome://extensions/shortcuts
 • Larger mouse pointer over the video
@@ -97,6 +98,7 @@ RECURSOS
 • Atalhos de teclado com confirmação no player, reconfiguráveis em chrome://extensions/shortcuts
 • Ponteiro do mouse maior sobre o vídeo
 • Mantenha os controles visíveis, com a barra de progresso e o tempo ainda avançando
+• Ocultar controles: visualização limpa com apenas a barra fina, mesmo pausado (Alt+Shift+H)
 • Pré-visualização instantânea e configurações sincronizadas pelo Chrome
 • Interruptor principal para voltar à aparência original do YouTube
 
@@ -154,6 +156,7 @@ FUNCIONES
 • Atajos de teclado con confirmación en el reproductor, reconfigurables en chrome://extensions/shortcuts
 • Puntero del mouse más grande sobre el video
 • Mantén los controles visibles y la barra de progreso y el tiempo siguen avanzando
+• Ocultar controles: vista limpia con solo la barra fina, también en pausa (Alt+Shift+H)
 • Vista previa instantánea y configuración sincronizada mediante Chrome
 • Interruptor principal para volver a la apariencia original de YouTube
 
@@ -211,6 +214,7 @@ FUNKTIONEN
 • Tastenkürzel mit Bestätigung im Player, anpassbar unter chrome://extensions/shortcuts
 • Größerer Mauszeiger über dem Video
 • Steuerelemente sichtbar halten, während Fortschrittsleiste und Zeit weiterlaufen
+• Steuerung ausblenden: klare Ansicht mit nur der dünnen Leiste, auch bei Pause (Alt+Shift+H)
 • Sofortige Vorschau und über Chrome synchronisierte Einstellungen
 • Hauptschalter, um zur ursprünglichen YouTube-Darstellung zurückzukehren
 
@@ -268,6 +272,7 @@ YouTube が操作ボタンを隠しても、YouTube 操作と進捗バーは動�
 • プレーヤー上で確認表示が出るキーボードショートカット（chrome://extensions/shortcuts で変更可能）
 • 動画上で大きくなるマウスポインター
 • コントロールを表示したままでも、進捗バーと時間は更新されます
+• 操作ボタンを隠す：一時停止中も細い進捗バーだけのすっきり表示 (Alt+Shift+H)
 • 即時プレビューと Chrome 経由での設定同期
 • ワンタッチで元の YouTube の外観に戻せるマスタースイッチ
 
@@ -325,6 +330,7 @@ YouTube가 컨트롤을 숨기면 YouTube 컨트롤 및 진행률 표시줄이 �
 • 플레이어에서 확인 표시가 나타나는 키보드 단축키(chrome://extensions/shortcuts에서 변경 가능)
 • 동영상 위에서 더 커지는 마우스 포인터
 • 컨트롤을 계속 표시해도 진행률 표시줄과 시간이 계속 업데이트됩니다
+• 컨트롤 숨기기: 일시정지 중에도 얇은 진행률 표시줄만 보이는 깔끔한 화면 (Alt+Shift+H)
 • 즉시 미리보기 및 Chrome을 통한 설정 동기화
 • 원래 YouTube 모습으로 되돌리는 마스터 스위치
 
@@ -382,6 +388,7 @@ YouTube가 컨트롤을 숨기면 YouTube 컨트롤 및 진행률 표시줄이 �
 • اختصارات لوحة مفاتيح مع تأكيد داخل المشغّل، ويمكن تغييرها في chrome://extensions/shortcuts
 • مؤشر فأرة أكبر فوق الفيديو
 • إبقاء عناصر التحكم ظاهرة مع استمرار تحديث شريط التقدم والوقت
+• إخفاء عناصر التحكم: عرض واضح مع شريط التقدم الرفيع فقط، حتى عند الإيقاف المؤقت (Alt+Shift+H)
 • معاينة فورية ومزامنة الإعدادات عبر Chrome
 • مفتاح رئيسي للعودة إلى مظهر YouTube الأصلي
 
@@ -439,6 +446,7 @@ YouTube가 컨트롤을 숨기면 YouTube 컨트롤 및 진행률 표시줄이 �
 • Поєднання клавіш із підтвердженням у програвачі; їх можна змінити на chrome://extensions/shortcuts
 • Більший вказівник миші над відео
 • Залишайте елементи керування видимими — смуга прогресу й час продовжують оновлюватися
+• Приховати керування: чистий вигляд лише з тонкою смугою прогресу, навіть на паузі (Alt+Shift+H)
 • Миттєвий попередній перегляд і синхронізація налаштувань через Chrome
 • Головний перемикач для повернення до оригінального вигляду YouTube
 
@@ -496,6 +504,7 @@ TÍNH NĂNG
 • Phím tắt có xác nhận trên trình phát, đổi được tại chrome://extensions/shortcuts
 • Con trỏ chuột lớn hơn trên video
 • Giữ các nút điều khiển luôn hiển thị, tiến trình và thời gian vẫn cập nhật
+• Ẩn điều khiển: giao diện gọn chỉ có thanh tiến trình mảnh, kể cả khi tạm dừng (Alt+Shift+H)
 • Xem trước tức thì và đồng bộ cài đặt qua Chrome
 • Công tắc chính để quay lại giao diện YouTube gốc
 
@@ -553,6 +562,7 @@ YouTube के कंट्रोल छिपने पर YouTube कंट्
 • प्लेयर पर पुष्टि दिखाने वाले कीबोर्ड शॉर्टकट, जिन्हें chrome://extensions/shortcuts पर बदला जा सकता है
 • वीडियो पर बड़ा माउस पॉइंटर
 • कंट्रोल दिखाए रखें, फिर भी प्रोग्रेस बार और समय अपडेट होते रहेंगे
+• कंट्रोल छिपाएं: रोकने पर भी केवल पतली प्रोग्रेस बार वाला साफ़ दृश्य (Alt+Shift+H)
 • तुरंत प्रीव्यू और Chrome के ज़रिए सिंक होने वाली सेटिंग
 • मूल YouTube स्वरूप पर लौटने के लिए मास्टर स्विच
 
@@ -610,6 +620,7 @@ FUNKCJE
 • Skróty klawiszowe z potwierdzeniem na odtwarzaczu, możliwe do zmiany na chrome://extensions/shortcuts
 • Większy wskaźnik myszy nad wideo
 • Utrzymuj elementy sterowania widoczne — pasek postępu i czas nadal się aktualizują
+• Ukryj elementy sterujące: czysty widok z samym cienkim paskiem postępu, także podczas pauzy (Alt+Shift+H)
 • Natychmiastowy podgląd i synchronizacja ustawień przez Chrome
 • Główny przełącznik przywracający oryginalny wygląd YouTube
 
@@ -667,6 +678,7 @@ FONCTIONNALITÉS
 • Raccourcis clavier avec confirmation sur le lecteur, modifiables sur chrome://extensions/shortcuts
 • Pointeur de souris plus grand sur la vidéo
 • Gardez les commandes visibles, avec la barre de progression et l'heure qui continuent d'avancer
+• Masquer les commandes : vue épurée avec uniquement la barre de progression fine, même en pause (Alt+Shift+H)
 • Aperçu instantané et paramètres synchronisés via Chrome
 • Interrupteur principal pour retrouver l'apparence YouTube d'origine
 
@@ -724,6 +736,7 @@ FUNZIONALITÀ
 • Scorciatoie da tastiera con conferma sul lettore, modificabili su chrome://extensions/shortcuts
 • Puntatore del mouse più grande sul video
 • Mantieni i controlli visibili, mentre la barra di avanzamento e l'ora continuano ad aggiornarsi
+• Nascondi i controlli: vista pulita con solo la barra sottile, anche in pausa (Alt+Shift+H)
 • Anteprima immediata e impostazioni sincronizzate tramite Chrome
 • Interruttore principale per tornare all'aspetto originale di YouTube
 
@@ -781,6 +794,7 @@ Pensato per chi fatica a individuare, leggere o usare controlli trasparenti su v
 • Сочетания клавиш с подтверждением в плеере; их можно изменить на chrome://extensions/shortcuts
 • Более крупный указатель мыши над видео
 • Элементы управления можно оставить видимыми, а полоса прогресса и время продолжают обновляться
+• Скрыть управление: чистый вид только с тонкой полосой прогресса, даже на паузе (Alt+Shift+H)
 • Мгновенный предпросмотр и синхронизация настроек через Chrome
 • Главный переключатель для возврата к исходному виду YouTube
 
@@ -838,6 +852,7 @@ YouTube 隐藏控件时，YouTube 控件与进度条会在视频底部显示细�
 • 在播放器上显示确认提示的键盘快捷键，可在 chrome://extensions/shortcuts 重新绑定
 • 视频上更大的鼠标指针
 • 保持控件可见时，进度条和时间仍会继续更新
+• 隐藏控件：简洁视图仅显示细进度条，暂停时也如此 (Alt+Shift+H)
 • 即时预览，设置通过 Chrome 同步
 • 一键恢复 YouTube 原始外观的主开关
 
@@ -895,6 +910,7 @@ FITUR
 • Pintasan keyboard dengan konfirmasi di pemutar, dapat diubah di chrome://extensions/shortcuts
 • Penunjuk mouse lebih besar di atas video
 • Kontrol tetap terlihat, dengan bilah progres dan waktu yang terus bergerak
+• Sembunyikan kontrol: tampilan bersih dengan hanya bilah progres tipis, juga saat dijeda (Alt+Shift+H)
 • Pratinjau instan dan pengaturan yang disinkronkan melalui Chrome
 • Tombol utama untuk kembali ke tampilan asli YouTube
 
@@ -952,6 +968,7 @@ YouTube 隱藏控制項時，YouTube 控制項與進度列會在影片底部顯�
 • 鍵盤快速鍵，並在播放器上顯示確認訊息，可在 chrome://extensions/shortcuts 重新設定
 • 影片上方使用較大的滑鼠游標
 • 保持控制項顯示時，進度列和時間仍會持續更新
+• 隱藏控制項：簡潔檢視僅顯示細進度列，暫停時也如此 (Alt+Shift+H)
 • 即時預覽，設定透過 Chrome 同步
 • 主開關可恢復 YouTube 原始外觀
 
@@ -1009,6 +1026,7 @@ Ayrıca parlak ve görsel açıdan yoğun videolarda oynatıcı kontrollerini g�
 • Oynatıcı üzerinde onay gösteren klavye kısayolları; chrome://extensions/shortcuts adresinden değiştirilebilir
 • Videonun üzerinde daha büyük fare imleci
 • Kontroller görünür kalsın; ilerleme çubuğu ve zaman güncellenmeye devam etsin
+• Kontrolleri gizle: duraklatıldığında da yalnızca ince ilerleme çubuğunun göründüğü temiz görünüm (Alt+Shift+H)
 • Anında önizleme ve Chrome üzerinden eşitlenen ayarlar
 • Özgün YouTube görünümüne dönmek için ana anahtar
 
