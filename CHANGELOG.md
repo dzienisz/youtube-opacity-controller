@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A clean-view option hides YouTube controls while keeping the thin progress bar visible.
+
 ### Changed
 - Store listings and descriptions now highlight the custom progress bar: colors, two-color gradient and handle icons.
 

@@ -118,6 +118,27 @@
       border: 0;
       background: transparent;
     }
+    .ytp-fullscreen-metadata {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 320px;
+      height: 48px;
+    }
+    .ytp-fullscreen-quick-actions {
+      position: absolute;
+      right: 0;
+      bottom: 48px;
+      width: 280px;
+      height: 40px;
+    }
+    .ytp-fullscreen-grid-expand-button {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 40px;
+      height: 40px;
+    }
   </style>
 </head>
 <body>
@@ -129,6 +150,18 @@
       </div>
     </div>
     <button class="branding-img-container ytp-button"></button>
+    <div class="ytp-fullscreen-metadata">
+      <yt-player-overlay-video-details-renderer class="ytPlayerOverlayVideoDetailsRendererHost">
+        Big Buck Bunny title
+      </yt-player-overlay-video-details-renderer>
+    </div>
+    <div class="ytp-fullscreen-quick-actions">
+      <yt-player-quick-action-buttons class="ytPlayerQuickActionButtonsHost">
+        <button aria-label="Like">Like</button>
+        <button aria-label="Share">Share</button>
+      </yt-player-quick-action-buttons>
+    </div>
+    <button class="ytp-fullscreen-grid-expand-button ytp-button" aria-label="More videos">^</button>
     <div class="ytp-chrome-bottom">
       <div class="ytp-progress-bar-container">
         <div class="ytp-progress-bar" tabindex="0">
