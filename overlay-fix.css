@@ -66,8 +66,19 @@
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-chrome-top,
 :root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-chrome-top,
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-chrome-bottom,
-:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-chrome-bottom {
+:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-chrome-bottom,
+:root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-metadata,
+:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-fullscreen-metadata,
+:root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-quick-actions,
+:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-fullscreen-quick-actions,
+:root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-grid,
+:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-fullscreen-grid {
   opacity: 1 !important;
+}
+
+:root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-grid,
+:root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-fullscreen-grid {
+  display: block !important;
 }
 
 :root[data-ytoc-enabled][data-ytoc-hide-controls] #movie_player .ytp-chrome-top,
