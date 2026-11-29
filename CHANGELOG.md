@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-11-29
+
 ### Fixed
 - With “Keep controls visible” on, fullscreen video titles and action buttons no longer flash every few seconds.
 
