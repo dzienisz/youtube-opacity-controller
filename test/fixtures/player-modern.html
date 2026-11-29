@@ -132,12 +132,28 @@
       width: 280px;
       height: 40px;
     }
+    .ytp-fullscreen-grid {
+      position: absolute;
+      inset: 0;
+    }
+    .ytp-fullscreen-grid-buttons-container {
+      position: absolute;
+      inset: 0;
+    }
     .ytp-fullscreen-grid-expand-button {
       position: absolute;
       left: 50%;
       bottom: 24px;
       width: 40px;
       height: 40px;
+    }
+    #movie_player.ytp-autohide .ytp-fullscreen-metadata,
+    #movie_player.ytp-autohide .ytp-fullscreen-quick-actions {
+      opacity: 0;
+    }
+    #movie_player.ytp-autohide .ytp-fullscreen-grid {
+      opacity: 0;
+      display: none;
     }
   </style>
 </head>
@@ -161,7 +177,11 @@
         <button aria-label="Share">Share</button>
       </yt-player-quick-action-buttons>
     </div>
-    <button class="ytp-fullscreen-grid-expand-button ytp-button" aria-label="More videos">^</button>
+    <div class="ytp-fullscreen-grid">
+      <div class="ytp-fullscreen-grid-buttons-container">
+        <button class="ytp-fullscreen-grid-expand-button ytp-button" aria-label="More videos">^</button>
+      </div>
+    </div>
     <div class="ytp-chrome-bottom">
       <div class="ytp-progress-bar-container">
         <div class="ytp-progress-bar" tabindex="0">

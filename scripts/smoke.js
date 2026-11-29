@@ -1154,10 +1154,39 @@ async function main() {
       && !document.documentElement.hasAttribute('data-ytoc-always-show'));
     await popup.locator('#hideControls').uncheck();
     await page.waitForFunction(() => !document.documentElement.hasAttribute('data-ytoc-hide-controls'));
-    await modern.locator('#movie_player').evaluate(player => player.classList.remove('ytp-fullscreen'));
-    await page.locator('#movie_player').evaluate(player => player.classList.add('ytp-autohide'));
     const hideOffStatus = await popup.evaluate(() => chrome.i18n.getMessage('statusHideControlsOff'));
     await popup.waitForFunction(expected => document.getElementById('status').textContent === expected, hideOffStatus);
+
+    await modern.locator('#movie_player').evaluate(player => player.classList.add('ytp-autohide'));
+    await modern.waitForFunction(() => {
+      const player = document.querySelector('#movie_player');
+      return getComputedStyle(player.querySelector('.ytp-fullscreen-metadata')).opacity === '0'
+        && getComputedStyle(player.querySelector('.ytp-fullscreen-quick-actions')).opacity === '0'
+        && getComputedStyle(player.querySelector('.ytp-fullscreen-grid')).opacity === '0'
+        && getComputedStyle(player.querySelector('.ytp-fullscreen-grid')).display === 'none';
+    }, null, { timeout: 15000 });
+    await popup.locator('#alwaysShowControls').check();
+    await modern.waitForFunction(() => {
+      const html = document.documentElement;
+      const player = document.querySelector('#movie_player');
+      const visible = selector => {
+        const style = getComputedStyle(player.querySelector(selector));
+        return Number.parseFloat(style.opacity) > 0
+          && style.visibility !== 'hidden'
+          && style.display !== 'none';
+      };
+      return html.hasAttribute('data-ytoc-always-show')
+        && !html.hasAttribute('data-ytoc-hide-controls')
+        && player.classList.contains('ytp-autohide')
+        && visible('.ytp-fullscreen-metadata')
+        && visible('.ytp-fullscreen-quick-actions')
+        && visible('.ytp-fullscreen-grid')
+        && getComputedStyle(player.querySelector('.ytp-fullscreen-grid')).display === 'block'
+        && visible('.ytp-fullscreen-grid-expand-button');
+    }, null, { timeout: 15000 });
+    await popup.locator('#alwaysShowControls').uncheck();
+    await modern.locator('#movie_player').evaluate(player => player.classList.remove('ytp-fullscreen', 'ytp-autohide'));
+    await page.locator('#movie_player').evaluate(player => player.classList.add('ytp-autohide'));
     await popup.locator('#alwaysShowControls').check();
     await page.waitForFunction(() => document.documentElement.hasAttribute('data-ytoc-always-show')
       && !document.documentElement.hasAttribute('data-ytoc-hide-controls'));
