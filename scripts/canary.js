@@ -343,8 +343,24 @@ async function recordProgressKeepsMovingCheck(page, scenario) {
   try {
     playback = await video.evaluate(async element => {
       element.muted = true;
+      const playWithTimeout = async () => {
+        let timeoutId;
+        try {
+          await Promise.race([
+            element.play(),
+            new Promise((_, reject) => {
+              timeoutId = setTimeout(
+                () => reject(new Error('play() did not settle within 5 s')),
+                5000
+              );
+            })
+          ]);
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      };
       try {
-        if (element.paused || element.ended) await element.play();
+        if (element.paused || element.ended) await playWithTimeout();
         return { playing: !element.paused && !element.ended, error: '' };
       } catch (error) {
         return { playing: false, error: error.message };
@@ -441,8 +457,24 @@ async function recordThinProgressBarCheck(page, scenario, worker) {
 
     const playback = await video.evaluate(async element => {
       element.muted = true;
+      const playWithTimeout = async () => {
+        let timeoutId;
+        try {
+          await Promise.race([
+            element.play(),
+            new Promise((_, reject) => {
+              timeoutId = setTimeout(
+                () => reject(new Error('play() did not settle within 5 s')),
+                5000
+              );
+            })
+          ]);
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      };
       try {
-        if (element.paused || element.ended) await element.play();
+        if (element.paused || element.ended) await playWithTimeout();
         return { playing: !element.paused && !element.ended, error: '' };
       } catch (error) {
         return { playing: false, error: error.message };
