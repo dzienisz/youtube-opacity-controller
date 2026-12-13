@@ -817,11 +817,17 @@ async function main() {
     await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
     const playerHintMessages = await worker.evaluate(() => ({
       title: chrome.i18n.getMessage('playerHintTitle'),
-      body: chrome.i18n.getMessage('playerHintBody')
+      body: chrome.i18n.getMessage('playerHintBody'),
+      off: chrome.i18n.getMessage('hudEnhancementsOff'),
+      on: chrome.i18n.getMessage('hudEnhancementsOn')
     }));
     await page.waitForFunction(({ title, body }) => {
+      const root = document.documentElement;
       const hint = document.querySelector('.ytoc-hud[data-visible]');
-      return hint?.textContent.startsWith(title) && hint.textContent.includes(body);
+      return root.hasAttribute('data-ytoc-enabled')
+        && root.hasAttribute('data-ytoc-hint-preview')
+        && hint?.textContent.startsWith(title)
+        && hint.textContent.includes(body);
     }, playerHintMessages, { timeout: 15000 });
     const playerHintText = await page.locator('.ytoc-hud[data-visible]').innerText();
     if (!playerHintText.startsWith(playerHintMessages.title)
@@ -834,6 +840,51 @@ async function main() {
     if (playerHintPending !== false) {
       fail(`expected the first video to clear playerHintPending, got ${playerHintPending}`);
     }
+
+    await page.evaluate(() => {
+      const scrubber = document.querySelector('#movie_player .ytp-decorated-scrubber-button');
+      if (!scrubber) throw new Error('expected the player to have a decorated scrubber');
+      scrubber.setAttribute('src', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+    });
+    await page.waitForFunction(({ title }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return root.hasAttribute('data-ytoc-enabled')
+        && root.hasAttribute('data-ytoc-hint-preview')
+        && root.hasAttribute('data-ytoc-video-theme')
+        && hud?.textContent.startsWith(title);
+    }, { title: playerHintMessages.title }, { timeout: 5000 });
+
+    await page.waitForFunction(({ off }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return !root.hasAttribute('data-ytoc-enabled')
+        && root.hasAttribute('data-ytoc-hint-preview')
+        && hud?.textContent.trim() === off;
+    }, playerHintMessages, { timeout: 10000 });
+    const originalControls = await page.evaluate(() => ({
+      enabled: document.documentElement.hasAttribute('data-ytoc-enabled'),
+      hintPreview: document.documentElement.hasAttribute('data-ytoc-hint-preview'),
+      hud: document.querySelector('.ytoc-hud[data-visible]')?.textContent.trim()
+    }));
+    if (
+      originalControls.enabled
+      || !originalControls.hintPreview
+      || originalControls.hud !== playerHintMessages.off
+    ) {
+      fail(`expected the original-controls phase to be active, got ${JSON.stringify(originalControls)}`);
+    }
+
+    await page.waitForFunction(({ on }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return root.hasAttribute('data-ytoc-enabled')
+        && root.hasAttribute('data-ytoc-hint-preview')
+        && hud?.textContent.trim() === on;
+    }, playerHintMessages, { timeout: 5000 });
+
+    await page.waitForFunction(() => document.documentElement.hasAttribute('data-ytoc-enabled')
+      && !document.documentElement.hasAttribute('data-ytoc-hint-preview'), null, { timeout: 5000 });
 
     await page.reload();
     await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
@@ -851,6 +902,37 @@ async function main() {
     if (await page.locator('.ytoc-hud[data-visible]').count()) {
       fail('expected no player hint when playerHintPending is absent');
     }
+
+    await worker.evaluate(() => new Promise(resolve => {
+      chrome.storage.local.set({ playerHintPending: true }, resolve);
+    }));
+    await page.reload();
+    await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
+    await page.waitForFunction(({ title, body }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return root.hasAttribute('data-ytoc-hint-preview')
+        && hud?.textContent.startsWith(title)
+        && hud?.textContent.includes(body);
+    }, playerHintMessages, { timeout: 15000 });
+    await page.evaluate(title => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      if (!root.hasAttribute('data-ytoc-hint-preview') || !hud?.textContent.startsWith(title)) {
+        throw new Error('expected phase one before navigating away');
+      }
+      history.pushState({}, '', '/browse');
+    }, playerHintMessages.title);
+    await page.waitForFunction(() => {
+      const root = document.documentElement;
+      return root.hasAttribute('data-ytoc-enabled')
+        && !root.hasAttribute('data-ytoc-hint-preview');
+    }, null, { timeout: 6000 });
+    await worker.evaluate(() => new Promise(resolve => {
+      chrome.storage.local.remove('playerHintPending', resolve);
+    }));
+    await page.goto('https://www.youtube.com/watch?v=smoke');
+    await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
 
     await assertThinProgressBehavior(page, worker);
 

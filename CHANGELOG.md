@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The one-time hint on the first video now briefly switches to YouTube's original controls and back, so the difference is easy to see.
+
 ## [2.5.1] - 2026-11-29
 
 ### Fixed
