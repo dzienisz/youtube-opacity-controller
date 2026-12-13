@@ -221,7 +221,6 @@ document.addEventListener('mousemove', event => {
 
 function applySettings(value) {
   currentSettings = settingsModel.normalizeSettings(value);
-  cancelPlayerHintPreview();
   const root = document.documentElement;
 
   const keepVideoTheme = currentSettings.respectVideoTheme && videoHasOwnTheme();
@@ -482,6 +481,7 @@ function initializeSettings() {
 chrome.storage.onChanged.addListener((changes, namespace) => {
   if (namespace !== 'sync') return;
 
+  cancelPlayerHintPreview();
   applySettings(settingsModel.applyStorageChanges(currentSettings, changes));
   maybeShowPlayerHint();
 });

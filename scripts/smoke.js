@@ -841,6 +841,20 @@ async function main() {
       fail(`expected the first video to clear playerHintPending, got ${playerHintPending}`);
     }
 
+    await page.evaluate(() => {
+      const scrubber = document.querySelector('#movie_player .ytp-decorated-scrubber-button');
+      if (!scrubber) throw new Error('expected the player to have a decorated scrubber');
+      scrubber.setAttribute('src', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+    });
+    await page.waitForFunction(({ title }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return root.hasAttribute('data-ytoc-enabled')
+        && root.hasAttribute('data-ytoc-hint-preview')
+        && root.hasAttribute('data-ytoc-video-theme')
+        && hud?.textContent.startsWith(title);
+    }, { title: playerHintMessages.title }, { timeout: 5000 });
+
     await page.waitForFunction(({ off }) => {
       const root = document.documentElement;
       const hud = document.querySelector('.ytoc-hud[data-visible]');
