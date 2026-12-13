@@ -903,6 +903,37 @@ async function main() {
       fail('expected no player hint when playerHintPending is absent');
     }
 
+    await worker.evaluate(() => new Promise(resolve => {
+      chrome.storage.local.set({ playerHintPending: true }, resolve);
+    }));
+    await page.reload();
+    await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
+    await page.waitForFunction(({ title, body }) => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      return root.hasAttribute('data-ytoc-hint-preview')
+        && hud?.textContent.startsWith(title)
+        && hud?.textContent.includes(body);
+    }, playerHintMessages, { timeout: 15000 });
+    await page.evaluate(title => {
+      const root = document.documentElement;
+      const hud = document.querySelector('.ytoc-hud[data-visible]');
+      if (!root.hasAttribute('data-ytoc-hint-preview') || !hud?.textContent.startsWith(title)) {
+        throw new Error('expected phase one before navigating away');
+      }
+      history.pushState({}, '', '/browse');
+    }, playerHintMessages.title);
+    await page.waitForFunction(() => {
+      const root = document.documentElement;
+      return root.hasAttribute('data-ytoc-enabled')
+        && !root.hasAttribute('data-ytoc-hint-preview');
+    }, null, { timeout: 6000 });
+    await worker.evaluate(() => new Promise(resolve => {
+      chrome.storage.local.remove('playerHintPending', resolve);
+    }));
+    await page.goto('https://www.youtube.com/watch?v=smoke');
+    await page.waitForSelector('html[data-ytoc-enabled]', { timeout: 15000 });
+
     await assertThinProgressBehavior(page, worker);
 
     // The overlay background transitions in over 0.2s; wait for the final alpha.

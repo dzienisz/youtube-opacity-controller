@@ -384,6 +384,7 @@ function isPlayerHintCurrent(sequence) {
 
 function showPlayerHintPhase(sequence, phase) {
   if (!isPlayerHintCurrent(sequence)) {
+    cancelPlayerHintPreview();
     applySettings(currentSettings);
     return;
   }
@@ -404,6 +405,7 @@ function showPlayerHintPhase(sequence, phase) {
   playerHintPreviewTimer = setTimeout(() => {
     playerHintPreviewTimer = null;
     if (!isPlayerHintCurrent(sequence)) {
+      cancelPlayerHintPreview();
       applySettings(currentSettings);
       return;
     }
