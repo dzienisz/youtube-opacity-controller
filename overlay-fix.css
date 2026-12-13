@@ -65,8 +65,10 @@
 
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-chrome-top,
 :root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-chrome-top,
+:root[data-ytoc-hint-preview]:not([data-ytoc-enabled]) #movie_player .ytp-chrome-top,
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-chrome-bottom,
 :root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-chrome-bottom,
+:root[data-ytoc-hint-preview]:not([data-ytoc-enabled]) #movie_player .ytp-chrome-bottom,
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-metadata,
 :root[data-ytoc-enabled][data-ytoc-hint-preview] #movie_player .ytp-fullscreen-metadata,
 :root[data-ytoc-enabled][data-ytoc-always-show] #movie_player .ytp-fullscreen-quick-actions,

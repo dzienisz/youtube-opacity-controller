@@ -10,6 +10,7 @@ let settingsInitialized = false;
 let playerHintRetryCount = 0;
 let playerHintRetryTimer = null;
 let playerHintPreviewTimer = null;
+let playerHintSequence = 0;
 let playerHintCheckPending = false;
 let playerHintShown = false;
 let keepControlsAwakeTimer = null;
@@ -220,6 +221,7 @@ document.addEventListener('mousemove', event => {
 
 function applySettings(value) {
   currentSettings = settingsModel.normalizeSettings(value);
+  cancelPlayerHintPreview();
   const root = document.documentElement;
 
   const keepVideoTheme = currentSettings.respectVideoTheme && videoHasOwnTheme();
@@ -309,7 +311,7 @@ function applySettings(value) {
 
 // YouTube swaps the decorated scrubber image when a video ships its own
 // player theme; re-apply settings when that signal appears or disappears.
-let lastVideoThemePresence = null;
+let lastVideoThemePresence = videoHasOwnTheme();
 let videoThemeCheckPending = false;
 const videoThemeObserver = new MutationObserver(() => {
   if (videoThemeCheckPending) return;
@@ -353,7 +355,62 @@ function showHud(title, detail, duration = 1800) {
   if (hudTimer) clearTimeout(hudTimer);
   hudTimer = setTimeout(() => {
     if (hudElement) hudElement.removeAttribute('data-visible');
+    hudTimer = null;
   }, duration);
+}
+
+function cancelPlayerHintPreview() {
+  const root = document.documentElement;
+  if (!root.hasAttribute('data-ytoc-hint-preview') && !playerHintPreviewTimer) return;
+
+  playerHintSequence += 1;
+  if (playerHintPreviewTimer) {
+    clearTimeout(playerHintPreviewTimer);
+    playerHintPreviewTimer = null;
+  }
+
+  root.removeAttribute('data-ytoc-hint-preview');
+  if (hudTimer) clearTimeout(hudTimer);
+  hudTimer = null;
+  if (hudElement) hudElement.removeAttribute('data-visible');
+}
+
+function isPlayerHintCurrent(sequence) {
+  return sequence === playerHintSequence
+    && window === window.top
+    && location.pathname === '/watch'
+    && currentSettings.extensionEnabled
+    && Boolean(document.getElementById('movie_player'));
+}
+
+function showPlayerHintPhase(sequence, phase) {
+  if (!isPlayerHintCurrent(sequence)) {
+    applySettings(currentSettings);
+    return;
+  }
+
+  const root = document.documentElement;
+  if (phase === 'original') {
+    root.removeAttribute('data-ytoc-enabled');
+    showHud(chrome.i18n.getMessage('hudEnhancementsOff'), '', 2500);
+    playerHintPreviewTimer = setTimeout(() => {
+      playerHintPreviewTimer = null;
+      showPlayerHintPhase(sequence, 'enhanced');
+    }, 2500);
+    return;
+  }
+
+  root.setAttribute('data-ytoc-enabled', 'true');
+  showHud(chrome.i18n.getMessage('hudEnhancementsOn'), '', 3500);
+  playerHintPreviewTimer = setTimeout(() => {
+    playerHintPreviewTimer = null;
+    if (!isPlayerHintCurrent(sequence)) {
+      applySettings(currentSettings);
+      return;
+    }
+    root.removeAttribute('data-ytoc-hint-preview');
+    syncKeepControlsAwake();
+  }, 3500);
 }
 
 function maybeShowPlayerHint() {
@@ -379,27 +436,32 @@ function maybeShowPlayerHint() {
 
   playerHintRetryCount = 0;
   playerHintCheckPending = true;
+  const sequence = playerHintSequence;
   chrome.storage.local.get('playerHintPending', stored => {
     playerHintCheckPending = false;
-    if (!stored.playerHintPending || !currentSettings.extensionEnabled) return;
+    if (
+      sequence !== playerHintSequence
+      || !stored.playerHintPending
+      || !currentSettings.extensionEnabled
+      || window !== window.top
+      || location.pathname !== '/watch'
+    ) return;
 
     playerHintShown = true;
     chrome.storage.local.set({ playerHintPending: false }, () => {
-      const previewDuration = 8000;
-      if (!document.getElementById('movie_player')) return;
-      document.documentElement.setAttribute('data-ytoc-hint-preview', '');
+      if (!isPlayerHintCurrent(sequence)) return;
+      const root = document.documentElement;
+      root.setAttribute('data-ytoc-hint-preview', '');
       syncKeepControlsAwake();
-      if (playerHintPreviewTimer) clearTimeout(playerHintPreviewTimer);
-      playerHintPreviewTimer = setTimeout(() => {
-        document.documentElement.removeAttribute('data-ytoc-hint-preview');
-        playerHintPreviewTimer = null;
-        syncKeepControlsAwake();
-      }, previewDuration);
       showHud(
         chrome.i18n.getMessage('playerHintTitle'),
         chrome.i18n.getMessage('playerHintBody'),
-        previewDuration
+        3000
       );
+      playerHintPreviewTimer = setTimeout(() => {
+        playerHintPreviewTimer = null;
+        showPlayerHintPhase(sequence, 'original');
+      }, 3000);
     });
   });
 }
