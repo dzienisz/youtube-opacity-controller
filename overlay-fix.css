@@ -162,7 +162,9 @@
    icon tinted with the active highlight color. Placed after the large
    progress rules so the icon wins the shared border properties. */
 :root[data-ytoc-enabled][data-ytoc-scrubber="star"] #movie_player .ytp-scrubber-button,
-:root[data-ytoc-enabled][data-ytoc-scrubber="star"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot {
+:root[data-ytoc-enabled][data-ytoc-scrubber="star"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="star"] #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="star"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot {
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2 L15 8.7 L22 9.3 L16.8 13.9 L18.5 21 L12 17.3 L5.5 21 L7.2 13.9 L2 9.3 L9 8.7 Z' fill='black'/></svg>") center / contain no-repeat !important;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2 L15 8.7 L22 9.3 L16.8 13.9 L18.5 21 L12 17.3 L5.5 21 L7.2 13.9 L2 9.3 L9 8.7 Z' fill='black'/></svg>") center / contain no-repeat !important;
   background-color: var(--ytoc-highlight-end, var(--ytoc-highlight, #f03)) !important;
@@ -172,7 +174,9 @@
 }
 
 :root[data-ytoc-enabled][data-ytoc-scrubber="heart"] #movie_player .ytp-scrubber-button,
-:root[data-ytoc-enabled][data-ytoc-scrubber="heart"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot {
+:root[data-ytoc-enabled][data-ytoc-scrubber="heart"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="heart"] #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="heart"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot {
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21 C5.5 15.8 2 12.3 2 8.6 C2 5.5 4.4 3 7.4 3 C9.2 3 10.9 3.9 12 5.4 C13.1 3.9 14.8 3 16.6 3 C19.6 3 22 5.5 22 8.6 C22 12.3 18.5 15.8 12 21 Z' fill='black'/></svg>") center / contain no-repeat !important;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21 C5.5 15.8 2 12.3 2 8.6 C2 5.5 4.4 3 7.4 3 C9.2 3 10.9 3.9 12 5.4 C13.1 3.9 14.8 3 16.6 3 C19.6 3 22 5.5 22 8.6 C22 12.3 18.5 15.8 12 21 Z' fill='black'/></svg>") center / contain no-repeat !important;
   background-color: var(--ytoc-highlight-end, var(--ytoc-highlight, #f03)) !important;
@@ -182,7 +186,9 @@
 }
 
 :root[data-ytoc-enabled][data-ytoc-scrubber="bolt"] #movie_player .ytp-scrubber-button,
-:root[data-ytoc-enabled][data-ytoc-scrubber="bolt"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot {
+:root[data-ytoc-enabled][data-ytoc-scrubber="bolt"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="bolt"] #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="bolt"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot {
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 L4 14 L10.5 14 L9.5 22 L20 9.5 L13.5 9.5 Z' fill='black'/></svg>") center / contain no-repeat !important;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 L4 14 L10.5 14 L9.5 22 L20 9.5 L13.5 9.5 Z' fill='black'/></svg>") center / contain no-repeat !important;
   background-color: var(--ytoc-highlight-end, var(--ytoc-highlight, #f03)) !important;
@@ -192,7 +198,9 @@
 }
 
 :root[data-ytoc-enabled][data-ytoc-scrubber="note"] #movie_player .ytp-scrubber-button,
-:root[data-ytoc-enabled][data-ytoc-scrubber="note"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot {
+:root[data-ytoc-enabled][data-ytoc-scrubber="note"] #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="note"] #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-scrubber="note"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot {
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 18.5 A3.5 3.5 0 1 1 7 15.1 L7 3 L20 5.5 L20 17 A3.5 3.5 0 1 1 18 13.6 L18 8 L9 6.5 Z' fill='black'/></svg>") center / contain no-repeat !important;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 18.5 A3.5 3.5 0 1 1 7 15.1 L7 3 L20 5.5 L20 17 A3.5 3.5 0 1 1 18 13.6 L18 8 L9 6.5 Z' fill='black'/></svg>") center / contain no-repeat !important;
   background-color: var(--ytoc-highlight-end, var(--ytoc-highlight, #f03)) !important;
@@ -345,7 +353,27 @@
 :root[data-ytoc-enabled][data-ytoc-progress="large"] #player-controls .ytProgressBarLineProgressBarBackground,
 :root[data-ytoc-enabled][data-ytoc-progress="large"] #player-controls .ytProgressBarLineProgressBarLoaded,
 :root[data-ytoc-enabled][data-ytoc-progress="large"] #player-controls .ytProgressBarLineProgressBarHovered,
-:root[data-ytoc-enabled][data-ytoc-progress="large"] #player-controls .ytProgressBarLineProgressBarPlayed {
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #player-controls .ytProgressBarLineProgressBarPlayed,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytChapteredProgressBarHost,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytChapteredProgressBarChapteredPlayerBarChapter,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytChapteredProgressBarChapteredPlayerBarLoaded,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytChapteredProgressBarChapteredPlayerBarFill,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineHost,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineProgressBarLine,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineProgressBarBackground,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineProgressBarLoaded,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineProgressBarHovered,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarLineProgressBarPlayed,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarHost,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarChapteredPlayerBarChapter,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarChapteredPlayerBarLoaded,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarChapteredPlayerBarFill,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineHost,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarLine,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarBackground,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarLoaded,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarHovered,
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarPlayed {
   height: var(--ytoc-progress-height) !important;
   border-radius: 6px !important;
 }
@@ -356,17 +384,40 @@
   box-sizing: border-box !important;
 }
 
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot:not(.ytProgressBarPlayheadProgressBarPlayheadDotHide),
+:root[data-ytoc-enabled][data-ytoc-progress="large"] #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot:not(.ytProgressBarPlayheadProgressBarPlayheadDotHide) {
+  transform: scale(1.8) !important;
+  border: 1px solid #fff !important;
+  box-sizing: border-box !important;
+}
+
 :root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #player-controls .ytChapteredProgressBarChapteredPlayerBarChapterSeen {
   background-color: var(--ytoc-highlight) !important;
   background-image: none !important;
 }
 
-:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot {
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-player .ytChapteredProgressBarChapteredPlayerBarChapterSeen {
+  background-color: var(--ytoc-highlight) !important;
+  background-image: none !important;
+}
+
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarChapteredPlayerBarChapterSeen {
+  background-color: var(--ytoc-highlight) !important;
+  background-image: none !important;
+}
+
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #player-controls .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-player .ytProgressBarPlayheadProgressBarPlayheadDot,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarPlayheadProgressBarPlayheadDot {
   background-color: var(--ytoc-highlight-end, var(--ytoc-highlight)) !important;
   background-image: none !important;
 }
 
 :root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #player-controls .ytChapteredProgressBarChapteredPlayerBarFill,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-player .ytChapteredProgressBarChapteredPlayerBarFill,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-container .ytwDesktopShortsPlayerControlsHost .ytChapteredProgressBarChapteredPlayerBarFill,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-player .ytProgressBarLineProgressBarPlayed,
+:root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineProgressBarPlayed,
 :root[data-ytoc-enabled][data-ytoc-highlight]:not([data-ytoc-highlight="default"]) #player-controls .ytProgressBarLineProgressBarPlayed {
   background-color: var(--ytoc-highlight) !important;
   background-image: linear-gradient(90deg, var(--ytoc-highlight), var(--ytoc-highlight-end, var(--ytoc-highlight))) !important;

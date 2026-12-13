@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Shorts: the larger progress bar, highlight colors, and handle icons now apply to the Shorts progress bar.
+
 ## [2.5.1] - 2026-11-29
 
 ### Fixed
