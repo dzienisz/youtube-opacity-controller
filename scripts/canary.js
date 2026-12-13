@@ -7,6 +7,11 @@ const settingsModel = require('../settings.js');
 const root = path.join(__dirname, '..');
 const artifactsDir = path.join(root, 'canary-artifacts');
 const watchUrl = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
+const shortsUrl = 'https://www.youtube.com/shorts/HRLlS6V96kA';
+const shortsProgressSelectors = [
+  '#shorts-player .ytProgressBarLineHost',
+  '#shorts-container .ytwDesktopShortsPlayerControlsHost .ytProgressBarLineHost'
+];
 const embedPageUrl = 'https://ytoc-canary.test/embed-check';
 const embedUrl = 'https://www.youtube.com/embed/aqz-KE-bpKQ';
 const watchSelectors = [
@@ -227,6 +232,162 @@ function recordInconclusiveEmbed(scenario, reason) {
   record(scenario, 'Embed player', 'INCONCLUSIVE', reason);
   record(scenario, 'Progress DOM variant', 'INCONCLUSIVE', reason);
   record(scenario, 'html[data-ytoc-enabled]', 'INCONCLUSIVE', reason);
+}
+
+function recordInconclusiveShorts(scenario, reason) {
+  scenario.readiness = 'INCONCLUSIVE';
+  scenario.reason = reason;
+  scenario.selectorsAssessed = false;
+  record(scenario, 'Shorts player', 'INCONCLUSIVE', reason);
+  for (const selector of shortsProgressSelectors) {
+    record(scenario, `Selector ${selector}`, 'INCONCLUSIVE', reason);
+  }
+  record(scenario, 'Active Shorts progress track', 'INCONCLUSIVE', reason);
+  record(scenario, 'Default large Shorts progress-bar height', 'INCONCLUSIVE', reason);
+  record(scenario, 'Shorts 24px seek area', 'INCONCLUSIVE', reason);
+}
+
+function recordInconclusiveShortsProgress(scenario, reason) {
+  scenario.reason = reason;
+  scenario.selectorsAssessed = false;
+  record(scenario, 'Shorts video playback', 'INCONCLUSIVE', reason);
+  for (const selector of shortsProgressSelectors) {
+    record(scenario, `Selector ${selector}`, 'INCONCLUSIVE', reason);
+  }
+  record(scenario, 'Active Shorts progress track', 'INCONCLUSIVE', reason);
+  record(scenario, 'Default large Shorts progress-bar height', 'INCONCLUSIVE', reason);
+  record(scenario, 'Shorts 24px seek area', 'INCONCLUSIVE', reason);
+}
+
+async function recordShortsChecks(page, scenario) {
+  let playerReady = false;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    playerReady = await page.waitForFunction(() => {
+      const player = document.querySelector('#shorts-player');
+      const rect = player?.getBoundingClientRect();
+      return Boolean(rect && rect.width > 0 && rect.height > 0);
+    }, null, { timeout: 5000, polling: 250 }).then(() => true).catch(() => false);
+    if (playerReady) break;
+    if (attempt < 2) {
+      await page.mouse.move(640, 360);
+      await page.mouse.wheel(0, 750);
+      await page.waitForTimeout(1000);
+    }
+  }
+
+  if (!playerReady) {
+    recordInconclusiveShorts(scenario, '#shorts-player did not become visible');
+    return;
+  }
+
+  scenario.variant = 'Shorts';
+  scenario.readiness = 'PASS';
+  record(scenario, 'Shorts player', 'PASS', '#shorts-player is visible');
+
+  const video = page.locator('#shorts-player video').first();
+  if (!(await video.count())) {
+    recordInconclusiveShortsProgress(scenario, 'video did not appear in the visible Shorts player');
+    return;
+  }
+  await video.evaluate(element => { element.muted = true; });
+  if (await video.evaluate(element => element.paused || element.ended)) {
+    const playButton = page.locator('#shorts-player .ytp-large-play-button').first();
+    if (await playButton.isVisible().catch(() => false)) {
+      await playButton.click({ timeout: 5000 }).catch(() => {});
+    }
+    if (await video.evaluate(element => element.paused || element.ended)) {
+      await video.evaluate(element => element.play().catch(() => {}));
+    }
+  }
+  const playing = await page.waitForFunction(() => {
+    const videoElement = document.querySelector('#shorts-player video');
+    return Boolean(videoElement && !videoElement.paused && !videoElement.ended);
+  }, null, { timeout: 10000, polling: 250 }).then(() => true).catch(() => false);
+  if (!playing) {
+    recordInconclusiveShortsProgress(scenario, 'video did not start playing');
+    return;
+  }
+
+  const playerBox = await page.locator('#shorts-player').boundingBox();
+  if (playerBox) {
+    await page.mouse.move(playerBox.x + playerBox.width / 2, playerBox.y + playerBox.height - 5);
+  }
+
+  let progressReady = false;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    progressReady = await page.waitForFunction(selectors => {
+      const track = selectors
+        .map(selector => document.querySelector(selector))
+        .find(element => element && element.getBoundingClientRect().height > 0);
+      return Boolean(track && track.getBoundingClientRect().height > 0);
+    }, shortsProgressSelectors, { timeout: 2500, polling: 250 }).then(() => true).catch(() => false);
+    if (progressReady) break;
+    if (playerBox) await page.mouse.move(playerBox.x + playerBox.width / 2, playerBox.y + playerBox.height - 5);
+  }
+
+  scenario.selectorsAssessed = true;
+  if (!progressReady) {
+    for (const selector of shortsProgressSelectors) {
+      addMissingSelector(scenario, selector);
+      record(scenario, `Selector ${selector}`, 'FAIL', 'track did not appear in the visible Shorts player');
+    }
+    record(scenario, 'Active Shorts progress track', 'FAIL', 'track did not appear in the visible Shorts player');
+    record(scenario, 'Default large Shorts progress-bar height', 'FAIL', 'track is unavailable');
+    record(scenario, 'Shorts 24px seek area', 'FAIL', 'seek area is unavailable');
+    return;
+  }
+
+  const progress = await page.evaluate(selectors => {
+    const tracks = selectors.map(selector => document.querySelector(selector));
+    const selectorIndex = tracks.findIndex(track => track && track.getBoundingClientRect().height > 0);
+    const track = tracks[selectorIndex];
+    const rect = track?.getBoundingClientRect();
+    const seekArea = track?.closest('.ytPlayerProgressBarDragContainer');
+    return {
+      enabled: document.documentElement.hasAttribute('data-ytoc-enabled'),
+      progressSize: document.documentElement.getAttribute('data-ytoc-progress'),
+      selectorIndex,
+      legacyTrackPresent: Boolean(tracks[0]),
+      height: rect ? rect.height : null,
+      computedHeight: track ? getComputedStyle(track).height : null,
+      seekAreaHeight: seekArea ? seekArea.getBoundingClientRect().height : null
+    };
+  }, shortsProgressSelectors);
+  const activeSelector = shortsProgressSelectors[progress.selectorIndex];
+  record(
+    scenario,
+    `Selector ${activeSelector}`,
+    'PASS',
+    progress.legacyTrackPresent ? 'active Shorts progress track is present' : 'active Shorts progress track is present outside #shorts-player'
+  );
+  record(
+    scenario,
+    'Active Shorts progress track selector',
+    'PASS',
+    progress.legacyTrackPresent ? activeSelector : `YouTube currently places the active Shorts bar at ${activeSelector}`
+  );
+  record(
+    scenario,
+    'Active Shorts progress track',
+    'PASS',
+    `${activeSelector}; rendered height ${progress.height}px; seek area ${progress.seekAreaHeight}px`
+  );
+  const correctSeekArea = progress.seekAreaHeight === 24;
+  record(
+    scenario,
+    'Shorts 24px seek area',
+    correctSeekArea ? 'PASS' : 'FAIL',
+    `expected 24px; got ${progress.seekAreaHeight}px`
+  );
+  const correctHeight = progress.enabled
+    && progress.progressSize === 'large'
+    && progress.height === Number.parseFloat(expectedProgressHeight);
+  record(
+    scenario,
+    'Default large Shorts progress-bar height',
+    correctHeight ? 'PASS' : 'FAIL',
+    `expected enabled large setting and ${expectedProgressHeight}; got enabled=${progress.enabled}, size=${progress.progressSize}, height=${progress.height}px (computed ${progress.computedHeight})`
+  );
 }
 
 async function recordWatchChecks(page, scenario) {
@@ -772,6 +933,12 @@ async function probePlayability(scope, scenario) {
   const styleChecks = new Set([
     'Yellow play-progress color',
     'Large progress-bar height',
+    'Shorts player',
+    'Shorts video playback',
+    'Active Shorts progress track',
+    'Active Shorts progress track selector',
+    'Shorts 24px seek area',
+    'Default large Shorts progress-bar height',
     'Right-controls/pill background',
     'Thin progress bar moves while controls hide',
     ...miniStyleChecks
@@ -796,7 +963,7 @@ function buildReport(scenarios, runnerError) {
     '',
     `Generated: ${new Date().toISOString()}`,
     '',
-    'Settings: extension enabled; watch checks cover always-show and thin-progress modes, large progress bar, yellow highlight; other values use defaults.',
+    'Settings: watch and embed checks cover always-show and thin-progress modes, large progress bar and yellow highlight; the Shorts check uses RECOMMENDED defaults.',
     ''
   ];
 
@@ -843,7 +1010,8 @@ async function main() {
   const watch = createScenario('Watch page', watchUrl);
   const mini = createScenario('Miniplayer', watchUrl);
   const embed = createScenario('Embedded player', embedUrl);
-  const scenarios = [watch, mini, embed];
+  const shorts = createScenario('Shorts player', shortsUrl);
+  const scenarios = [watch, mini, embed, shorts];
   let context;
   let runnerError = '';
 
@@ -951,6 +1119,32 @@ async function main() {
       '.player',
       path.join(artifactsDir, 'embed-player.png'),
       embed
+    );
+
+    await worker.evaluate(settings => new Promise(resolve => {
+      chrome.storage.sync.set(settings, resolve);
+    }), settingsModel.DEFAULTS);
+    const shortsPage = await context.newPage();
+    await shortsPage.setViewportSize({ width: 1280, height: 720 });
+    let shortsNavigationError = '';
+    try {
+      await shortsPage.goto(shortsUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await acceptConsentIfPresent(shortsPage);
+    } catch (error) {
+      shortsNavigationError = error.message;
+    }
+    if (shortsNavigationError) {
+      recordInconclusiveShorts(shorts, `Shorts navigation did not complete: ${shortsNavigationError}`);
+    } else {
+      await recordShortsChecks(shortsPage, shorts);
+    }
+    await probePlayability(shortsPage, shorts);
+    await saveScreenshot(
+      shortsPage,
+      shortsPage,
+      '#shorts-player',
+      path.join(artifactsDir, 'shorts-player.png'),
+      shorts
     );
   } catch (error) {
     runnerError = error.stack || String(error);
